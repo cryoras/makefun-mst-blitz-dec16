@@ -1,7 +1,8 @@
 """Exact minimum spanning tree total, built for speed.
 
-Reads one graph from /input/<id>.in (the only file in /input) and writes the
-exact MST total weight, or -1 when disconnected, to /output/<id>.out.
+Reads one graph from $MAKEFUN_INPUT_DIR/<id>.in (the only file there;
+fallback /input) and writes the exact MST total weight, or -1 when
+disconnected, to $MAKEFUN_OUTPUT_DIR/<id>.out (fallback /output).
 For local testing: python3 main.py <input> [output]  (prints if no output).
 
 Method: Kruskal. The input bytes are turned into a JSON array literal by a
@@ -117,11 +118,13 @@ def main():
         else:
             print(ans)
         return
-    name = os.listdir("/input")[0]
-    with open("/input/" + name, "rb") as f:
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    name = os.listdir(in_dir)[0]
+    with open(os.path.join(in_dir, name), "rb") as f:
         ans = solve(f.read())
     stem = name[:-3] if name.endswith(".in") else name
-    with open("/output/" + stem + ".out", "w") as f:
+    with open(os.path.join(out_dir, stem + ".out"), "w") as f:
         f.write("%d\n" % ans)
 
 
